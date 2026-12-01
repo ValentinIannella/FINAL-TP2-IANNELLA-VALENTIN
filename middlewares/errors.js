@@ -9,11 +9,8 @@ export function handleError(error, req, res, next) {
     return next(error);
   }
 
-  if (error instanceof ValidationError) {
-    return res.status(400).json({ errorMsg: error.message });
-  }
-  if (error.type === 'entity.parse.failed') {
-    return res.status(400).json({ errorMsg: 'El cuerpo de la solicitud contiene JSON inválido.' });
+  if (error instanceof ValidationError || error.type === 'entity.parse.failed') {
+    return res.status(400).json({ guardado: false });
   }
   if (error.status >= 400 && error.status < 500) {
     return res.status(error.status).json({ errorMsg: error.message });
